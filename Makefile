@@ -14,7 +14,11 @@ endif
 
 ## install — Create venv and install Clean + dev deps
 install:
+ifeq ($(OS),Windows_NT)
 	@if not exist "$(PYTHON)" $(SYS_PYTHON) -m venv $(VENV)
+else
+	@test -x "$(PYTHON)" || $(SYS_PYTHON) -m venv $(VENV)
+endif
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -e ".[dev]"
 
